@@ -1,0 +1,268 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ImageUpscaler.MainWindow"
+        Title="Image Upscaler"
+        Width="820" Height="950"
+        MinWidth="700" MinHeight="500"
+        Background="#000000"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Cantarell, Sans-Serif">
+
+  <Window.Styles>
+
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="#111111"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="BorderBrush" Value="#222222"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="16"/>
+    </Style>
+
+    <Style Selector="TextBlock.section-title">
+      <Setter Property="Foreground" Value="#888888"/>
+      <Setter Property="FontSize" Value="10"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="LetterSpacing" Value="1.0"/>
+    </Style>
+
+    <Style Selector="TextBlock.body">
+      <Setter Property="Foreground" Value="#cccccc"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+
+    <Style Selector="Button.suggested-action">
+      <Setter Property="Background" Value="#009e0d"/>
+      <Setter Property="Foreground" Value="#e8e8e8"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="20,10"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="Button.suggested-action:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#07d300"/>
+    </Style>
+    <Style Selector="Button.suggested-action:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="#007a09"/>
+    </Style>
+    <Style Selector="Button.suggested-action:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="#1e2e1e"/>
+      <Setter Property="Opacity" Value="0.5"/>
+    </Style>
+
+    <Style Selector="Button.flat">
+      <Setter Property="Background" Value="#2a2a2a"/>
+      <Setter Property="Foreground" Value="#bbbbbb"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="14,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style Selector="Button.flat:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#363636"/>
+    </Style>
+    <Style Selector="Button.flat:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="#1e1e1e"/>
+    </Style>
+
+    <Style Selector="TextBox.adw">
+      <Setter Property="Background" Value="#0d0d0d"/>
+      <Setter Property="Foreground" Value="#dddddd"/>
+      <Setter Property="BorderBrush" Value="#2a2a2a"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="10,8"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="CaretBrush" Value="#07d300"/>
+    </Style>
+    <Style Selector="TextBox.adw:focus">
+      <Setter Property="BorderBrush" Value="#009e0d"/>
+    </Style>
+
+    <Style Selector="ComboBox.adw">
+      <Setter Property="Background" Value="#0d0d0d"/>
+      <Setter Property="Foreground" Value="#dddddd"/>
+      <Setter Property="BorderBrush" Value="#2a2a2a"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="10,8"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+
+  </Window.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto,Auto">
+
+    <Border Grid.Row="0"
+            Background="#0a0a0a"
+            BorderBrush="#1a1a1a"
+            BorderThickness="0,0,0,1">
+      <Grid ColumnDefinitions="*,Auto" Margin="14,10">
+        <TextBlock Grid.Column="0"
+                   Text="Image Upscaler"
+                   Foreground="#cccccc"
+                   FontSize="14"
+                   FontWeight="SemiBold"
+                   VerticalAlignment="Center"/>
+        <TextBlock Grid.Column="1"
+                   Text="waifu2x-ncnn-vulkan"
+                   Foreground="#444444"
+                   FontSize="11"
+                   VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,12,*" Margin="14,12">
+
+      <StackPanel Grid.Column="0" Spacing="10">
+
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Text="IMAGEM DE ENTRADA" Classes="section-title"/>
+            <Grid ColumnDefinitions="*,8,Auto">
+              <TextBox x:Name="InputPathBox" Classes="adw"
+                       PlaceholderText="Selecione uma imagem..."
+                       IsReadOnly="True"/>
+              <Button Grid.Column="2" Classes="flat"
+                      x:Name="BrowseInputButton"
+                      Content="Abrir"
+                      Click="OnBrowseInput"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <TextBlock Text="CONFIGURACOES" Classes="section-title"/>
+
+            <StackPanel Spacing="4">
+              <TextBlock Text="Escala de upscale" Classes="body"/>
+              <ComboBox x:Name="ScaleCombo" Classes="adw" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="2x — Dobrar resolucao" Tag="2" IsSelected="True"/>
+                <ComboBoxItem Content="4x — Quadruplicar resolucao" Tag="4"/>
+              </ComboBox>
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+              <TextBlock Text="Reducao de ruido" Classes="body"/>
+              <ComboBox x:Name="NoiseCombo" Classes="adw" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="Nenhuma" Tag="-1" IsSelected="True"/>
+                <ComboBoxItem Content="Leve" Tag="0"/>
+                <ComboBoxItem Content="Media" Tag="1"/>
+                <ComboBoxItem Content="Alta" Tag="2"/>
+                <ComboBoxItem Content="Maxima" Tag="3"/>
+              </ComboBox>
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+              <TextBlock Text="Tamanho do tile" Classes="body"/>
+              <ComboBox x:Name="TileCombo" Classes="adw" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="Automatico" Tag="0" IsSelected="True"/>
+                <ComboBoxItem Content="100" Tag="100"/>
+                <ComboBoxItem Content="200" Tag="200"/>
+                <ComboBoxItem Content="400" Tag="400"/>
+              </ComboBox>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+      </StackPanel>
+
+      <StackPanel Grid.Column="2" Spacing="10">
+
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Text="IMAGEM DE SAIDA" Classes="section-title"/>
+            <Grid ColumnDefinitions="*,8,Auto">
+              <TextBox x:Name="OutputPathBox" Classes="adw"
+                       PlaceholderText="Caminho de saida (automatico se vazio)"/>
+              <Button Grid.Column="2" Classes="flat"
+                      x:Name="BrowseOutputButton"
+                      Content="Salvar"
+                      Click="OnBrowseOutput"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card" MinHeight="220">
+          <StackPanel Spacing="10">
+            <TextBlock Text="VISUALIZACAO" Classes="section-title"/>
+            <Border x:Name="PreviewBorder"
+                    Background="#141414"
+                    BorderBrush="#2a2a2a"
+                    BorderThickness="1"
+                    CornerRadius="5"
+                    MinHeight="170"
+                    ClipToBounds="True">
+              <Grid>
+                <TextBlock x:Name="PreviewHint"
+                           Text="A imagem aparecera aqui apos o upscale"
+                           Foreground="#444444"
+                           FontSize="12"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+                <Image x:Name="PreviewImage"
+                       Stretch="Uniform"
+                       MaxHeight="260"
+                       IsVisible="False"/>
+              </Grid>
+            </Border>
+          </StackPanel>
+        </Border>
+
+      </StackPanel>
+    </Grid>
+
+    <Border Grid.Row="2"
+            Background="#0a0a0a"
+            BorderBrush="#1e1e1e"
+            BorderThickness="1"
+            CornerRadius="6"
+            Padding="12,10"
+            Margin="14,0,14,10">
+      <StackPanel Spacing="4">
+        <TextBlock Text="SAIDA DO PROCESSO" Classes="section-title"/>
+        <ScrollViewer x:Name="LogScroll" MaxHeight="80">
+          <TextBlock x:Name="LogBox"
+                     Foreground="#4ec94e"
+                     FontSize="12"
+                     FontFamily="monospace"
+                     TextWrapping="Wrap"
+                     Text="Pronto. Selecione uma imagem e clique em Iniciar Upscale."/>
+        </ScrollViewer>
+      </StackPanel>
+    </Border>
+
+    <Border Grid.Row="3"
+            Background="#0a0a0a"
+            BorderBrush="#1a1a1a"
+            BorderThickness="0,1,0,0"
+            Padding="14,10">
+      <Grid ColumnDefinitions="*,16,Auto">
+        <StackPanel Grid.Column="0" Spacing="5" VerticalAlignment="Center">
+          <ProgressBar x:Name="ProgressBar"
+                       Height="3"
+                       CornerRadius="2"
+                       Minimum="0" Maximum="100"
+                       Value="0"
+                       Foreground="#07d300"
+                       Background="#181818"
+                       IsIndeterminate="False"/>
+          <TextBlock x:Name="StatusLabel"
+                     Text="Aguardando..."
+                     Foreground="#666666"
+                     FontSize="11"/>
+        </StackPanel>
+        <Button Grid.Column="2"
+                x:Name="UpscaleButton"
+                Classes="suggested-action"
+                Content="Upscale"
+                Width="150"
+                Click="OnStartUpscale"/>
+      </Grid>
+    </Border>
+
+  </Grid>
+</Window>

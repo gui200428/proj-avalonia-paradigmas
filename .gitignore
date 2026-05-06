@@ -1,0 +1,36 @@
+# Build outputs
+bin/
+obj/
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+
+# IDE - JetBrains Rider
+.idea/
+
+# IDE - VSCode
+.vscode/
+
+# IDE - Visual Studio
+*.user
+*.suo
+.vs/
+
+# Logs de diagnóstico do dotnet
+*.log
+*.trace
+
+# Cobertura de testes
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Publicação
+publish/
+
+# Ficheiros temporários do sistema
+.DS_Store
+Thumbs.db
